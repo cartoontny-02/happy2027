@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="New Year 2027 – A Little Letter, A Big Wish. A personal interactive New Year greeting from Cartoon." />
+  <meta name="theme-color" content="#071026" />
+  <title>NEW YEAR 2027 – A Letter from Cartoon</title>
+
+  <!-- Inline tiny golden star favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1736'/%3E%3Cpath d='M32 8l6.2 17.8L56 32l-17.8 6.2L32 56l-6.2-17.8L8 32l17.8-6.2z' fill='%23F2D28B'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Elegant serif + Warm rounded sans + Thai font + Handwritten script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Playfair+Display:wght@600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Full-screen Magical Sky & Fireworks Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="sky-vignette" aria-hidden="true"></div>
+  <!-- Layer for Real Child Face Pop-ups bursting with fireworks -->
+  <div class="sky-faces-layer" id="sky-faces-layer" aria-hidden="true"></div>
+
+  <!-- Optional Background Music (starts only after user interaction) -->
+  <audio id="bg-music" src="assets/audio/new-year-piano.mp3" loop preload="metadata"></audio>
+
+  <!-- Floating Top Bar & Clear Music Open/Close Control Dock -->
+  <header class="top-bar" aria-label="Site header and music controls">
+    <div class="brand-pill" id="brand-home" role="button" tabindex="0" aria-label="New Year 2027 - Return to envelope">
+      <span class="brand-spark" aria-hidden="true">✦</span>
+      <span class="brand-text">NEW YEAR 2027</span>
+      <span class="brand-divider" aria-hidden="true">·</span>
+      <span class="brand-sub">A Little Letter, A Big Wish</span>
+    </div>
+
+    <div class="music-dock" id="music-dock" aria-label="Background music controls">
+      <button type="button" class="music-toggle-pill" id="music-toggle-btn" aria-label="Play or pause background music" title="Play / Pause Music (เปิด/ปิดเพลง)">
+        <span class="play-icon-wrap" aria-hidden="true">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4.5" height="16" rx="1.5"/>
+            <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/>
+          </svg>
+        </span>
+        <span class="music-btn-copy">
+          <span class="music-btn-en" id="music-btn-en">Play Music</span>
+          <span class="music-btn-th" id="music-btn-th">เปิดเพลง</span>
+        </span>
+      </button>
+
+      <button type="button" class="icon-btn mute-btn" id="mute-toggle-btn" aria-label="Mute sound" title="Mute / Unmute (ปิด/เปิดเสียง)">
+        <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <div class="volume-wrap">
+        <input
+          type="range"
+          id="volume-slider"
+          class="volume-slider"
+          min="0"
+          max="1"
+          step="0.02"
+          value="0.55"
+          aria-label="Music volume"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Experience Wrapper -->
+  <main class="app-shell">
+
+    <!-- =========================================================
+         STAGE 1: THE ENVELOPE
+         ========================================================= -->
+    <section id="screen-envelope" class="screen screen-envelope is-active" aria-label="Opening envelope">
+      <div class="envelope-stage">
+        <div class="eyebrow-wrap">
+          <p class="eyebrow-tag">
+            <span class="twinkle-dot" aria-hidden="true"></span>
+            <span>A Little Letter · New Year 2027</span>
+            <span class="twinkle-dot" aria-hidden="true"></span>
+          </p>
+          <span class="th-sub eyebrow-th">จดหมายเล็กๆ · สวัสดีปีใหม่ 2027</span>
+        </div>
+
+        <h1 class="envelope-headline">
+          Someone has a little message for you...
+          <span class="th-sub headline-th">มีใครบางคนฝากข้อความเล็กๆ มาให้เธอนะ...</span>
+        </h1>
+
+        <div class="envelope-scene">
+          <div class="envelope-halo" aria-hidden="true"></div>
+          <div class="envelope-sparkles" id="envelope-sparkles" aria-hidden="true"></div>
+
+          <button
+            type="button"
+            class="envelope-btn"
+            id="envelope-trigger"
+            aria-label="Tap the envelope to open your New Year 2027 letter from Cartoon"
+          >
+            <div class="envelope" id="envelope-object">
+              <div class="env-back"></div>
+
+              <div class="env-letter" aria-hidden="true">
+                <div class="env-letter-glow"></div>
+                <span class="env-letter-year">2027</span>
+                <span class="env-letter-line"></span>
+                <span class="env-letter-line short"></span>
+                <span class="env-letter-heart">♡</span>
+              </div>
+
+              <div class="env-pocket">
+                <div class="env-flap-left"></div>
+                <div class="env-flap-right"></div>
+                <div class="env-flap-bottom"></div>
+              </div>
+
+              <div class="env-flap-top">
+                <div class="env-flap-top-inner"></div>
+              </div>
+
+              <div class="wax-seal" aria-hidden="true">
+                <span class="wax-ring"></span>
+                <span class="wax-heart">♡</span>
+              </div>
+
+              <div class="env-stamp" aria-hidden="true">
+                <span>★</span>
+                <small>2027</small>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <p class="envelope-hint" id="envelope-hint">
+          <span class="hint-main">
+            <span class="hint-spark" aria-hidden="true">✦</span>
+            Tap the envelope to open
+            <span class="hint-spark" aria-hidden="true">✦</span>
+          </span>
+          <span class="th-sub hint-th">แตะที่ซองจดหมายเพื่อเปิดอ่าน</span>
+        </p>
+
+        <p class="envelope-audio-note">
+          Best experienced with sound on · Optional piano music plays gently when opened
+          <span class="th-sub note-th">แนะนำให้เปิดเสียง · กดปุ่มเปิด/ปิดเพลงมุมขวาบนได้ตลอดเวลา</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: NEW YEAR GREETING
+         ========================================================= -->
+    <section id="screen-greeting" class="screen screen-greeting" aria-label="New Year 2027 greeting letter" hidden>
+      <div class="section-container greeting-layout">
+
+        <!-- Step indicator pills -->
+        <nav class="journey-nav" aria-label="Journey steps">
+          <button type="button" class="journey-pill" data-target="screen-envelope">
+            <span>Envelope</span>
+            <small class="th-pill">ซองจดหมาย</small>
+          </button>
+          <span class="journey-line" aria-hidden="true"></span>
+          <button type="button" class="journey-pill is-current" data-target="screen-greeting">
+            <span>Letter</span>
+            <small class="th-pill">จดหมาย</small>
+          </button>
+          <span class="journey-line" aria-hidden="true"></span>
+          <button type="button" class="journey-pill" data-target="screen-wish">
+            <span>Make a Wish</span>
+            <small class="th-pill">อธิษฐาน</small>
+          </button>
+        </nav>
+
+        <article class="letter-card" id="letter-card">
+          <span class="corner-ornament tl" aria-hidden="true"></span>
+          <span class="corner-ornament tr" aria-hidden="true"></span>
+          <span class="corner-ornament bl" aria-hidden="true"></span>
+          <span class="corner-ornament br" aria-hidden="true"></span>
+
+          <div class="letter-badge">
+            <span>✦ A Personal Letter From Cartoon ✦</span>
+            <small class="th-sub badge-th">จดหมายส่วนตัวจากการ์ตูน</small>
+          </div>
+
+          <h2 class="greeting-headline">
+            <span class="shimmer-text">HAPPY NEW YEAR</span>
+            <span class="headline-year">2027!</span>
+            <span class="th-sub headline-th-sub">สุขสันต์วันปีใหม่ 2027 นะ!</span>
+          </h2>
+
+          <div class="gold-divider" aria-hidden="true">
+            <span></span>
+            <i>♡</i>
+            <span></span>
+          </div>
+
+          <div class="greeting-body">
+            <div class="greet-line">
+              <p class="en-p">
+                May 2027 be a wonderful year filled with happiness, beautiful moments, endless smiles, and countless good things.
+              </p>
+              <p class="th-sub p-th">
+                ขอให้ปี 2027 เป็นปีที่แสนพิเศษ เต็มไปด้วยความสุข ช่วงเวลาดีๆ รอยยิ้มไม่รู้จบ และสิ่งดีๆ เข้ามาไม่ขาดสาย
+              </p>
+            </div>
+
+            <div class="greet-line">
+              <p class="en-p">
+                I hope this year brings you closer to everything you've been dreaming of.
+              </p>
+              <p class="th-sub p-th">
+                ขอให้ปีนี้พาเธอเข้าใกล้ทุกความฝันที่เธอตั้งใจไว้มากขึ้นเรื่อยๆ
+              </p>
+            </div>
+
+            <div class="greet-line">
+              <p class="en-p">
+                And most importantly, I hope we get to know each other, share more memories, and stay connected like this for many, many years to come.
+              </p>
+              <p class="th-sub p-th">
+                และที่สำคัญที่สุด หวังว่าเราจะได้รู้จักกัน แบ่งปันความทรงจำดีๆ และยังอยู่ด้วยกันแบบนี้ไปอีกหลายๆ ปีเลยนะ
+              </p>
+            </div>
+
+            <div class="greet-line">
+              <p class="en-p">
+                Thank you for being part of my little world.
+              </p>
+              <p class="th-sub p-th">
+                ขอบคุณที่เป็นส่วนหนึ่งของโลกใบเล็กๆ ของเรานะ
+              </p>
+            </div>
+
+            <div class="greet-signature greet-line">
+              <span class="sig-label">With lots of love,</span>
+              <span class="sig-name">Cartoon ♡</span>
+              <span class="th-sub sig-th">ด้วยรักมากมาย จากการ์ตูน ♡</span>
+            </div>
+          </div>
+
+          <div class="greeting-actions greet-line">
+            <button type="button" class="btn-glow btn-primary" id="to-wish-btn">
+              <span class="btn-copy">
+                <span>Make a New Year Wish ✨</span>
+                <small class="btn-th">เขียนคำอธิษฐานปี 2027</small>
+              </span>
+            </button>
+            <button type="button" class="btn-ghost" id="greeting-fireworks-btn">
+              <span class="btn-copy">
+                <span>Mini Fireworks 🎆</span>
+                <small class="btn-th">จุดพลุเล็กๆ</small>
+              </span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Real Child Photo Character Sticker peeking up from the bottom -->
+        <div class="photo-greeter" id="chibi-greeter">
+          <div class="chibi-bubble" id="chibi-bubble">
+            <span class="bubble-en" id="bubble-en">Sending you lots of love! ♡</span>
+            <span class="bubble-th" id="bubble-th">ส่งความรักให้เยอะๆ เลยน้า! ♡</span>
+          </div>
+          <div class="photo-stage" id="chibi-stage">
+            <div class="chibi-hearts" id="chibi-hearts" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="photo-sticker-btn"
+              id="chibi-tap-btn"
+              aria-label="Tap real photo of Cartoon for a happy jump, hearts, and laughing face"
+              title="Tap me!"
+            >
+              <span class="photo-pin" aria-hidden="true">★</span>
+              <img
+                src="assets/images/real-chelsea-photo.png"
+                alt="Real childhood photo of Cartoon wearing a blue Chelsea football shirt making a peace sign"
+                class="real-greeter-img"
+                id="greeter-photo-img"
+                width="376"
+                height="590"
+              />
+              <span class="photo-mini-badge" aria-hidden="true">
+                <img
+                  src="assets/images/real-face-laugh.png"
+                  alt=""
+                  width="420"
+                  height="420"
+                />
+              </span>
+            </button>
+          </div>
+          <span class="chibi-tap-hint">
+            Tap for extra love! · <span class="th-inline">แตะรูปเพื่อรับหัวใจเพิ่มสิ</span>
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: MAKE A WISH FOR 2027 + FIREWORKS + FINALE
+         ========================================================= -->
+    <section id="screen-wish" class="screen screen-wish" aria-label="Make a wish for 2027" hidden>
+      <div class="section-container wish-layout">
+
+        <!-- Step indicator pills -->
+        <nav class="journey-nav" aria-label="Journey steps">
+          <button type="button" class="journey-pill" data-target="screen-envelope">
+            <span>Envelope</span>
+            <small class="th-pill">ซองจดหมาย</small>
+          </button>
+          <span class="journey-line" aria-hidden="true"></span>
+          <button type="button" class="journey-pill" data-target="screen-greeting">
+            <span>Letter</span>
+            <small class="th-pill">จดหมาย</small>
+          </button>
+          <span class="journey-line" aria-hidden="true"></span>
+          <button type="button" class="journey-pill is-current" data-target="screen-wish">
+            <span>Make a Wish</span>
+            <small class="th-pill">อธิษฐาน</small>
+          </button>
+        </nav>
+
+        <div class="wish-header">
+          <div class="eyebrow-wrap">
+            <span class="eyebrow-tag">
+              <span class="twinkle-dot" aria-hidden="true"></span>
+              <span>Wishing Star · 2027</span>
+              <span class="twinkle-dot" aria-hidden="true"></span>
+            </span>
+            <span class="th-sub eyebrow-th">ดวงดาวแห่งคำอธิษฐาน · 2027</span>
+          </div>
+          <h2 class="wish-title">
+            WHAT'S YOUR WISH FOR 2027?
+            <span class="th-sub wish-title-th">คำอธิษฐานในปี 2027 ของเธอคืออะไร?</span>
+          </h2>
+          <p class="wish-subtitle">
+            Every new year begins with a little hope. What's yours?
+            <span class="th-sub wish-sub-th">ทุกปีใหม่เริ่มต้นจากความหวังเล็กๆ แล้วความหวังของเธอล่ะคืออะไร?</span>
+          </p>
+        </div>
+
+        <div class="wish-card">
+          <!-- Form View -->
+          <form id="wish-form" class="wish-form" novalidate>
+            <div class="form-field">
+              <label for="visitor-name">
+                <span class="label-main">
+                  <span class="label-icon" aria-hidden="true">✧</span>
+                  Your Name <span class="req" aria-hidden="true">*</span>
+                </span>
+                <span class="th-sub label-th">ชื่อของเธอ</span>
+              </label>
+              <input
+                type="text"
+                id="visitor-name"
+                name="visitorName"
+                placeholder="Write your name... (เขียนชื่อของเธอ)"
+                maxlength="120"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="wish-text">
+                <span class="label-main">
+                  <span class="label-icon" aria-hidden="true">🌠</span>
+                  Your Wish for 2027 <span class="req" aria-hidden="true">*</span>
+                </span>
+                <span class="th-sub label-th">คำอธิษฐานสำหรับปี 2027</span>
+              </label>
+              <textarea
+                id="wish-text"
+                name="wish"
+                rows="3"
+                placeholder="Write your hopes, dreams, and wishes for this year... (เขียนความหวังและความฝันในปีนี้)"
+                maxlength="1200"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="goal-text">
+                <span class="label-main">
+                  <span class="label-icon" aria-hidden="true">🎯</span>
+                  One Thing You Want to Achieve <span class="req" aria-hidden="true">*</span>
+                </span>
+                <span class="th-sub label-th">หนึ่งอย่างที่อยากทำให้สำเร็จ</span>
+              </label>
+              <input
+                type="text"
+                id="goal-text"
+                name="goal"
+                placeholder="What's one thing you want to make happen? (สิ่งที่อยากทำให้เป็นจริง)"
+                maxlength="500"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="message-text">
+                <span class="label-main">
+                  <span class="label-icon" aria-hidden="true">💌</span>
+                  A Message for Cartoon <span class="optional">(Optional)</span>
+                </span>
+                <span class="th-sub label-th">ข้อความฝากถึงการ์ตูน (ไม่บังคับ)</span>
+              </label>
+              <textarea
+                id="message-text"
+                name="message"
+                rows="3"
+                placeholder="Leave a little message... (ฝากข้อความเล็กๆ ไว้ได้นะ)"
+                maxlength="1200"
+              ></textarea>
+            </div>
+
+            <!-- Honest inline error / status alert -->
+            <div class="form-alert is-error" id="wish-error" role="alert" hidden>
+              <span class="alert-icon" aria-hidden="true">!</span>
+              <div class="alert-copy">
+                <strong id="wish-error-title">Couldn't save your wish yet</strong>
+                <p id="wish-error-text"></p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-glow btn-primary btn-submit" id="wish-submit-btn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-copy">
+                  <span class="btn-label">Send My Wish ✨</span>
+                  <small class="btn-th">ส่งคำอธิษฐานของฉัน</small>
+                </span>
+              </button>
+              <p class="form-privacy-note">
+                Your wish is kept safely in Cartoon's 2027 Wish Book.
+                <span class="th-sub note-th">คำอธิษฐานจะถูกเก็บไว้อย่างดีในสมุดความปรารถนาปี 2027 ของการ์ตูน</span>
+              </p>
+            </div>
+          </form>
+
+          <!-- Confirmation View (shown ONLY after real Google Sheets success) -->
+          <div id="wish-success" class="wish-success" hidden>
+            <div class="success-photo-orb" aria-hidden="true">
+              <img src="assets/images/real-face-laugh.png" alt="" width="420" height="420" />
+            </div>
+            <h3 class="success-heading">
+              Your wish has been sent into the universe! ✨
+              <span class="th-sub success-th">ส่งคำอธิษฐานของเธอขึ้นสู่จักรวาลแล้วนะ! ✨</span>
+            </h3>
+            <p class="success-copy">
+              May all the beautiful things you wished for find their way to you.
+              <span class="th-sub p-th">ขอให้ทุกสิ่งดีๆ ที่เธออธิษฐานไว้เดินทางมาหาเธอในเร็ววัน</span>
+            </p>
+            <p class="success-closing">Happy New Year 2027! ♡</p>
+            <span class="th-sub p-th" style="display:block;margin-bottom:18px;">สุขสันต์วันปีใหม่ 2027! ♡</span>
+
+            <div class="receipt-chip" id="wish-receipt">
+              <span>Saved · Reference: <strong id="receipt-id">—</strong></span>
+            </div>
+
+            <div class="success-actions">
+              <button type="button" class="btn-glow btn-primary" id="success-fireworks-btn">
+                <span class="btn-copy">
+                  <span>Launch Your Fireworks! 🎆</span>
+                  <small class="btn-th">จุดพลุฉลองเลย!</small>
+                </span>
+              </button>
+              <button type="button" class="btn-ghost" id="write-another-btn">
+                <span class="btn-copy">
+                  <span>Write Another Wish</span>
+                  <small class="btn-th">เขียนคำอธิษฐานเพิ่ม</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             INTERACTIVE FIREWORKS SECTION
+             ========================================================= -->
+        <div class="fireworks-section" id="section-fireworks">
+          <div class="fireworks-card">
+            <span class="eyebrow-tag small">
+              <span>Celebrate Together · ฉลองไปด้วยกัน</span>
+            </span>
+            <h3 class="fireworks-heading">
+              Light Up the Midnight Sky
+              <span class="th-sub fw-head-th">มาจุดพลุส่องแสงบนท้องฟ้ากัน</span>
+            </h3>
+            <p class="fireworks-sub">
+              Tap the button below — or tap anywhere on the night sky once the show begins!
+              <span class="th-sub fw-sub-th">กดปุ่มด้านล่าง หรือแตะตรงไหนบนท้องฟ้าก็ได้เพื่อจุดพลุพร้อมหน้าเด็กสุดน่ารัก!</span>
+            </p>
+
+            <button type="button" class="btn-glow btn-gold btn-fireworks" id="launch-fireworks-btn">
+              <span class="btn-copy">
+                <span>Launch Your Fireworks! 🎆</span>
+                <small class="btn-th dark">จุดพลุฉลองเลย!</small>
+              </span>
+            </button>
+
+            <div class="fireworks-message" id="fireworks-message" hidden>
+              <span class="fw-msg-main">
+                <span class="fw-msg-spark" aria-hidden="true">✦</span>
+                Here's to a brighter 2027! ♡
+                <span class="fw-msg-spark" aria-hidden="true">✦</span>
+              </span>
+              <span class="th-sub fw-msg-th">ขอให้ปี 2027 สดใสกว่าที่เคย! ♡</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             FINAL EXPERIENCE MESSAGE
+             ========================================================= -->
+        <footer class="finale-footer" id="section-finale">
+          <div class="gold-divider" aria-hidden="true">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+          </div>
+
+          <p class="finale-quote">
+            “New year, new memories, but hopefully the same people. ♡”
+          </p>
+          <p class="th-sub finale-th">ปีใหม่ ความทรงจำใหม่ แต่ยังหวังว่าจะเป็นคนเดิมนะ ♡</p>
+
+          <p class="finale-sub">
+            See you in 2028, 2029, and all the years after that.
+            <span class="th-sub finale-sub-th">ไว้เจอกันปี 2028, 2029 และทุกๆ ปีต่อจากนี้เลยนะ</span>
+          </p>
+
+          <p class="finale-sign">
+            With love,<br />
+            <span>Cartoon</span>
+            <small class="th-sub sig-th">ด้วยรัก, การ์ตูน</small>
+          </p>
+
+          <div class="finale-actions">
+            <button type="button" class="btn-link" id="replay-envelope-btn">
+              <span>💌 Open the Letter Again · <small class="th-inline">เปิดซองจดหมายอีกครั้ง</small></span>
+            </button>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Corner Real-Face Popup (appears during Fireworks celebration!) -->
+  <div class="corner-face" id="corner-chibi" aria-hidden="true">
+    <div class="corner-chibi-bubble">
+      <span>Here's to a brighter 2027! ♡</span>
+      <small>ปี 2027 สดใสไปด้วยกันนะ! ♡</small>
+    </div>
+    <div class="corner-hearts" id="corner-hearts"></div>
+    <div class="corner-face-frame">
+      <img
+        src="assets/images/real-face-laugh.png"
+        alt="Real happy laughing face photo of Cartoon"
+        class="corner-face-img"
+        width="420"
+        height="420"
+      />
+      <img
+        src="assets/images/real-face-peace.png"
+        alt="Real smiling peace-sign face photo of Cartoon"
+        class="corner-face-secondary"
+        width="420"
+        height="420"
+      />
+    </div>
+  </div>
+
+  <!-- Toast notification for subtle feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/google-sheets.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
